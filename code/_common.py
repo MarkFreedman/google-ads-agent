@@ -71,6 +71,16 @@ def _library_calls_without_token():
 
 def load_client():
     load_dotenv(os.path.join(os.getcwd(), ".env"))
+    # A service account key file signs in on its own: no client ID, secret or refresh token.
+    key_file = os.getenv("GOOGLE_ADS_JSON_KEY_FILE")
+    if key_file:
+        if not _library_calls_without_token():
+            sys.exit("google-ads 32.0.0 or newer is needed: pip install --upgrade google-ads")
+        return GoogleAdsClient.load_from_dict({
+            "json_key_file_path": os.path.expanduser(key_file),
+            "login_customer_id": os.getenv("GOOGLE_ADS_LOGIN_CUSTOMER_ID") or None,
+            "use_proto_plus": True,
+        }), os.getenv("GOOGLE_ADS_CUSTOMER_ID")
     cfg = {
         "client_id": os.getenv("GOOGLE_ADS_CLIENT_ID"),
         "client_secret": os.getenv("GOOGLE_ADS_CLIENT_SECRET"),

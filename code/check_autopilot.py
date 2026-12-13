@@ -2,22 +2,14 @@
 auto-created asset settings, and who has access to the account."""
 
 import os
-from dotenv import load_dotenv
-from google.ads.googleads.client import GoogleAdsClient
+import sys
+
 from google.ads.googleads.errors import GoogleAdsException
 
-load_dotenv()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _common import load_client  # noqa: E402
 
-config = {
-    "developer_token": os.getenv("GOOGLE_ADS_DEVELOPER_TOKEN"),
-    "client_id": os.getenv("GOOGLE_ADS_CLIENT_ID"),
-    "client_secret": os.getenv("GOOGLE_ADS_CLIENT_SECRET"),
-    "refresh_token": os.getenv("GOOGLE_ADS_REFRESH_TOKEN"),
-    "login_customer_id": os.getenv("GOOGLE_ADS_LOGIN_CUSTOMER_ID") or None,
-    "use_proto_plus": True,
-}
-client = GoogleAdsClient.load_from_dict(config)
-customer_id = os.getenv("GOOGLE_ADS_CUSTOMER_ID")
+client, customer_id = load_client()
 ga = client.get_service("GoogleAdsService")
 
 
