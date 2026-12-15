@@ -18,14 +18,11 @@ File format, one per line, campaign ID first (same shapes as the add script):
 
 import argparse
 import os
-import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import load_client  # noqa: E402
+from _common import STAGED_NEGATIVE_LINE as LINE, load_client  # noqa: E402
 from google.ads.googleads.errors import GoogleAdsException  # noqa: E402
-
-LINE = re.compile(r"^\s*(\d{10})\s+(.+?)\s*(?:#.*)?$")
 
 
 def parse_term(raw):

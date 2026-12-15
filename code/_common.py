@@ -22,6 +22,11 @@ COUNTRY_GEO = {
 }
 
 # Account-level junk filter (buyer-intent safety net): jobs / DIY / parts / info / free.
+# One line of a staged blocked-words file: "<campaign id>  <term>  # note".
+# Campaign IDs are not a fixed length (this account's are 11 digits), so take
+# any run of digits. Shared by add_campaign_negatives.py and remove_negatives.py.
+STAGED_NEGATIVE_LINE = re.compile(r"^\s*(\d+)\s+(.+?)\s*(?:#.*)?$")
+
 ACCOUNT_NEG = re.compile(
     r"\b("
     r"job|jobs|hiring|career|careers|salary|salaries|wage|wages|apprentice|"
